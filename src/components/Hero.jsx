@@ -19,7 +19,7 @@ export default function Hero({ lang }) {
 
         <div className="hero-cta">
           <a
-            href="/Enirianti-CV.pdf"
+            href={`${import.meta.env.BASE_URL}Enirianti-CV.pdf`}
             download="Enirianti-CV.pdf"
             className="btn-primary"
           >
