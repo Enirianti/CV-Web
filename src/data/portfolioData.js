@@ -9,6 +9,7 @@ export const PROFILE = {
   email: 'enirianti17@gmail.com',
   github: 'https://github.com/Enirianti',
   githubUsername: 'Enirianti',
+  githubExcludedRepos: ['cv-web'],
   summary: {
     en: "I'm a Back-End Developer with experience in building enterprise applications across different industries. Throughout my career, I've worked with Java Spring Boot on Bank Nobu's CMS, .NET Core 8 on MPM's SCM system, and I'm currently focusing on .NET Core 8 and SQL Server for Toyota's DMS. Beyond back-end development, I've also explored React and Node.js to expand my skills and understanding of full-stack web development.",
     id: 'Saya adalah seorang Back-End Developer berpengalaman dalam membangun aplikasi enterprise di berbagai industri. Sepanjang karier saya, saya menggunakan Java Spring Boot pada sistem CMS Bank Nobu, .NET Core 8 pada sistem SCM MPM, dan saat ini berfokus pada .NET Core 8 serta SQL Server untuk sistem DMS Toyota. Selain pengembangan back-end, saya juga mengeksplorasi React dan Node.js untuk memperluas wawasan pengembangan web full-stack.',

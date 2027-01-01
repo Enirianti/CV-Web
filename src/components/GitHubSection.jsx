@@ -74,8 +74,14 @@ export default function GitHubSection({ lang }) {
   }, [fetchGitHub]);
 
   const sortedRepos = useMemo(() => {
-    const nonForks = repos.filter((r) => !r.fork);
-    const list = nonForks.length > 0 ? nonForks : repos;
+    const excluded = new Set(
+      (PROFILE.githubExcludedRepos || []).map((name) => name.toLowerCase())
+    );
+    const visible = repos.filter(
+      (r) => !excluded.has((r.name || '').toLowerCase())
+    );
+    const nonForks = visible.filter((r) => !r.fork);
+    const list = nonForks.length > 0 ? nonForks : visible;
     return [...list].sort((a, b) => {
       if (b.stargazers_count !== a.stargazers_count) {
         return b.stargazers_count - a.stargazers_count;
@@ -124,7 +130,7 @@ export default function GitHubSection({ lang }) {
                 </span>
               </div>
               <div className="github-bar-meta">
-                {profile?.public_repos ?? sortedRepos.length} {t.githubReposLabel}
+                {sortedRepos.length > 0 ? sortedRepos.length : (profile?.public_repos ?? 0)} {t.githubReposLabel}
                 {typeof profile?.followers === 'number'
                   ? ` · ${profile.followers} ${t.githubFollowersLabel}`
                   : ''}
